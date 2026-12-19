@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCSPOERK Technologies Services | Web & Digital Marketing</title>
+<meta name="description" content="Web development, e-commerce, UI/UX design and digital marketing services for growing businesses.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#101C36;--blue:#2563EB;--violet:#8B5CF6;--mint:#10B981;--bg:#F8FAFC;--card:#fff;--text:#0F172A;--muted:#52607A;--line:#E2E8F0}
+.dark{--bg:#0B1226;--card:#141F3D;--text:#EEF2FF;--muted:#A9B4CF;--line:#27345A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+h1,h2,h3{font-family:Poppins,sans-serif;line-height:1.2}
+a{color:inherit;text-decoration:none}
+.w{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:9;background:var(--card);border-bottom:1px solid var(--line)}
+header .w,.row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header .w{padding:14px 0}
+.logo{font:700 1.3rem Poppins;color:var(--blue)}
+nav{display:flex;gap:20px;align-items:center;font-weight:500}
+nav a.on,nav a:hover{color:var(--blue)}
+button,.btn{font:600 .95rem Inter;border:0;border-radius:10px;padding:12px 22px;background:var(--blue);color:#fff;cursor:pointer;display:inline-block}
+.ghost{background:transparent;border:1px solid #ffffff66}
+.icon{background:transparent;color:var(--text);padding:6px}
+#menu{display:none}
+.hero{background:linear-gradient(125deg,var(--navy) 40%,#27348b 75%,#5b3fb8);color:#fff;padding:80px 0}
+.hero h1{font-size:clamp(2rem,5vw,3.6rem);margin-bottom:18px}
+.hero p{color:#d5dcf5;max-width:58ch;margin-bottom:26px}
+.split{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center}
+.mock{background:#fff;border-radius:16px;padding:18px;box-shadow:0 30px 60px #0007;transform:rotate(2deg)}
+.mock i{display:block;height:14px;border-radius:6px;background:#dbe3f5;margin:12px 0;animation:build 1.2s both}
+.mock i:nth-child(2){height:80px;background:linear-gradient(90deg,var(--blue),var(--violet));animation-delay:.2s}
+.mock i:nth-child(3){width:70%;animation-delay:.4s}
+.mock i:nth-child(4){width:45%;animation-delay:.6s}
+.mock i:nth-child(5){width:35%;height:34px;background:var(--mint);animation-delay:.8s}
+@keyframes build{from{width:0;opacity:0}}
+section{padding:56px 0}
+h2{font-size:1.8rem;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;transition:.25s}
+a.card:hover{transform:translateY(-4px);border-color:var(--blue)}
+.card p{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--mint);border-radius:8px;padding:10px 16px}
+.steps{counter-reset:s}
+.steps .card::before{counter-increment:s;content:counter(s);font:700 2rem Poppins;color:var(--violet)}
+form{display:grid;gap:12px;max-width:640px}
+input,select,textarea{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text)}
+.filters button{background:var(--card);color:var(--text);border:1px solid var(--line);margin:0 6px 16px 0}
+.filters button.on{background:var(--blue);color:#fff}
+.cta{background:var(--navy);color:#fff;border-radius:20px;padding:36px;margin-bottom:56px}
+footer{background:var(--navy);color:#c4cde8;padding:48px 0 24px}
+footer a{display:block}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+@media(max-width:820px){.split{grid-template-columns:1fr}#menu{display:block}nav{display:none;width:100%;flex-direction:column;align-items:flex-start}nav.open{display:flex}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="logo" href="#home">MCSPOERK</a>
+<div><button class="icon" id="theme" aria-label="Toggle dark mode">🌓</button><button class="icon" id="menu" aria-label="Open menu">☰</button></div>
+<nav id="nav"></nav>
+</div></header>
+<main id="app"></main>
+<footer><div class="w"><div class="grid" id="foot"></div><p style="margin-top:28px">© 2026 MCSPOERK Technologies Services. All Rights Reserved.</p></div></footer>
+
+<script>
+// Pages: slug: [title, intro, list heading, items separated by |]
+const services={
+"web-development":["Website Development","Professional websites that show your services and bring customer enquiries.","What we build","Business websites|Custom websites|Responsive design|Landing pages|Website redesign|Website maintenance"],
+"ecommerce-development":["E-commerce Development","An online store that showcases your products and supports sales.","Store features","Product catalogue|Shopping cart|Customer login|Order management|Payment gateway|Delivery integration|Inventory|Admin dashboard"],
+"software-development":["Custom Software","Software that organises your operations and improves workflows.","Solutions","Business management|Inventory systems|Hospital management|School management|CRM|Billing and reports|Employee management"],
+"ui-ux-design":["UI/UX Design","Attractive, easy-to-use interfaces for websites and apps.","Design services","Website UI|Mobile UI|UX research|Wireframing|Prototypes|Design systems"],
+"mobile-app-development":["Mobile App Development","Connect with your customers through their smartphones.","App services","Android apps|iOS apps|Business apps|E-commerce apps|API integration|App maintenance"],
+"digital-marketing":["Digital Marketing","Reach the right audience and generate more enquiries.","Marketing services","SEO|Social media|Google Ads|Content marketing|Email marketing|Lead generation|Analytics"],
+"seo-services":["SEO Services","Help customers find your business on search engines.","SEO work","Keyword research|On-page SEO|Technical SEO|XML sitemap|Page speed|Link building|Local SEO"],
+"social-media-marketing":["Social Media Marketing","Keep a consistent brand presence where your audience spends time.","What we handle","Strategy|Post design|Content calendar|Reels planning|Page management|Social ads|Monthly reports"],
+"google-ads":["Google Ads & PPC","Targeted campaigns with careful budget management.","Advertising services","Search ads|Display ads|YouTube ads|Remarketing|Ad copywriting|Conversion tracking|Reporting"],
+"branding-design":["Branding & Graphic Design","A memorable identity that stays consistent everywhere.","Design services","Logo design|Business cards|Letterheads|Brochures|Social creatives|Banners|Brand guidelines"]};
+const info={
+about:["About Us","We combine technology, creativity and strategy to help businesses build and grow their digital presence.","Our approach","Understand requirements|Plan carefully|Develop and test|Communicate clearly|Improve continuously"],
+"mission-vision":["Mission & Vision","Mission: provide creative, reliable digital solutions that help businesses grow. Vision: become a trusted name in web development and digital marketing.","Core values","Innovation|Integrity|Quality|Transparency|Customer satisfaction|Continuous learning"],
+industries:["Industries We Serve","Digital solutions shaped for different sectors.","Sectors","Healthcare|Education|Retail|Real estate|Manufacturing|Hospitality|Professional services|Startups|Agriculture|Finance"],
+"privacy-terms":["Privacy Policy & Terms","Draft text. Please get it reviewed for your business and Indian law before publishing.","Summary","We collect only the details you submit in forms|Details are used to respond to you|We do not sell personal data|You may ask us to correct or delete your data|Project scope and payment terms are agreed in writing|Cancellation and refunds follow the signed agreement|Third-party services follow their own terms"]};
+const $=s=>document.querySelector(s);
+const link=(id,t)=>`<a href="#${id}">${t}</a>`;
+const sec=(h,b)=>`<section class="w"><h2>${h}</h2>${b}</section>`;
+const hero=(h,p,extra='')=>`<div class="hero"><div class="w ${extra?'split':''}"><div><h1>${h}</h1><p>${p}</p><a class="btn" href="#contact">Start your project</a> <a class="btn ghost" href="#services">Explore services</a></div>${extra}</div></div>`;
+const cards=()=>`<div class="grid">${Object.entries(services).map(([k,v])=>`<a class="card" href="#${k}"><h3>${v[0]}</h3><p>${v[1]}</p></a>`).join('')}</div>`;
+const cta=`<div class="w"><div class="cta row"><h2 style="margin:0">Ready to build your digital future?</h2><a class="btn" href="#contact">Discuss your project</a></div></div>`;
+const chips=s=>`<div class="chips">${s.split('|').map(i=>`<span>${i}</span>`).join('')}</div>`;
+const steps=sec('How we work',`<div class="grid steps">${['Discover|Learn your business and goals','Plan|Agree scope and technology','Design|Create layouts and user experience','Develop|Build and integrate','Test|Check speed, security and usability','Launch|Put your website live','Support|Maintain and improve as agreed'].map(s=>{const[a,b]=s.split('|');return`<div class="card"><h3>${a}</h3><p>${b}</p></div>`}).join('')}</div>`);
+const field=(n,t='text',req=true)=>`<input type="${t}" placeholder="${n}" aria-label="${n}" ${req?'required':''}>`;
+function form(job){return `<form>${field('Full name')}${field('Email','email')}${field('Phone number','tel')}
+<select aria-label="${job?'Position':'Service'}">${(job?['Frontend Developer','Full Stack Developer','UI/UX Designer','SEO Executive','Digital Marketing Executive','Content Writer']:Object.values(services).map(v=>v[0])).map(o=>`<option>${o}</option>`).join('')}</select>
+${job?field('Experience')+'<label>Resume <input type="file" accept=".pdf,.doc,.docx"></label>':field('Company name','text',false)+field('Project budget','text',false)}
+<textarea rows="4" placeholder="Message" aria-label="Message" required></textarea>
+<button>${job?'Submit application':'Send enquiry'}</button><p role="status"></p></form>`}
+const demos=[['Clinic website','Website'],['School portal','Website'],['Grocery store','E-commerce'],['Fashion store','E-commerce'],['Local SEO campaign','Marketing'],['Restaurant social launch','Marketing']];
+const showDemos=f=>{$('#demos').innerHTML=demos.filter(d=>f==='All'||d[1]===f).map(d=>`<div class="card"><h3>${d[0]}</h3><p>${d[1]} · Demo concept, not a client project</p></div>`).join('')};
+function render(){
+const p=location.hash.slice(1)||'home',d=services[p]||info[p];let h;
+if(p==='home')h=hero('Transform your ideas into digital success','Web development, creative design and result-focused digital marketing for growing businesses.','<div class="mock" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>')+sec('Our services',cards())+sec('Why choose us',chips('Responsive websites|Business-focused development|Creative design|SEO strategy|Clear project updates|Support and maintenance'))+steps+cta;
+else if(p==='services')h=hero('Our services','Everything you need to get online and get noticed.')+sec('Choose a service',cards());
+else if(p==='portfolio')h=hero('Our work','Sample concepts that show the kind of projects we can build.')+sec('Demo projects',`<div class="filters">${['All','Website','E-commerce','Marketing'].map(f=>`<button class="${f==='All'?'on':''}">${f}</button>`).join('')}</div><div class="grid" id="demos"></div>`)+cta;
+else if(p==='careers')h=hero('Build your career with us','We welcome people interested in technology, creativity and marketing.')+sec('Apply',form(true));
+else if(p==='contact')h=hero('Let’s discuss your next project','Tell us about your website, business challenge or marketing goal.')+sec('Send an enquiry',form(false))+sec('Contact details',chips('Email: add official email|Phone: add business number|Address: add office address|Hours: add working hours'));
+else if(d)h=hero(d[0],d[1])+sec(d[2],chips(d[3]))+(p==='about'||services[p]?steps:'')+(p==='privacy-terms'?'':cta);
+else h=hero('Page not found','Use the menu to choose another page.');
+$('#app').innerHTML=h;
+if(p==='portfolio'){showDemos('All');document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('on',x===b));showDemos(b.textContent)})}
+const f=$('form');if(f)f.onsubmit=e=>{e.preventDefault();f.querySelector('[role=status]').textContent='Not sent yet: this form still needs to be connected to an email or backend service.'};
+document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+p));
+$('#nav').classList.remove('open');document.title=(d?d[0]+' | ':'')+'MCSPOERK Technologies Services';scrollTo(0,0)}
+const main=[['home','Home'],['about','About'],['services','Services'],['portfolio','Portfolio'],['industries','Industries'],['careers','Careers'],['contact','Contact']];
+$('#nav').innerHTML=main.map(m=>link(...m)).join('');
+$('#foot').innerHTML=`<div><h3>MCSPOERK Technologies Services</h3><p>Web development, creative design and digital marketing.</p></div><div><h3>Company</h3>${[...main,['mission-vision','Mission & Vision'],['privacy-terms','Privacy & Terms']].map(m=>link(...m)).join('')}</div><div><h3>Services</h3>${Object.entries(services).map(([k,v])=>link(k,v[0])).join('')}</div>`;
+$('#menu').onclick=()=>$('#nav').classList.toggle('open');
+$('#theme').onclick=()=>document.body.classList.toggle('dark');
+onhashchange=render;render();
+</script>
+</body>
+</html>
